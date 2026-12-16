@@ -1,0 +1,57 @@
+{
+  "task_id": "T-REPLAY",
+  "run_id": "R-001",
+  "attempt": 1,
+  "parent_run_id": null,
+  "title": "cross-record SINGLE_USE fixture",
+  "created_at": "2026-12-15T12:00:00+08:00",
+  "updated_at": "2026-12-15T12:10:00+08:00",
+  "route": "CHANGE",
+  "current_state": "VERIFYING",
+  "result_status": "PARTIAL",
+  "evidence_level": "SIMULATION",
+  "executor": {
+    "id": "exec-1",
+    "session": "sess-1"
+  },
+  "authorization_required": "REQUIRED",
+  "authorization_status": "APPROVED",
+  "authorization_consumed": "YES",
+  "authorization": {
+    "request_id": "AR-REPLAY",
+    "basis": "fixture: cross-record SINGLE_USE replay test",
+    "scope": {
+      "action": "write",
+      "object": "o",
+      "scope": "s",
+      "session": "sess",
+      "environment": "env"
+    },
+    "expires_at": "2026-12-15T13:00:00+08:00",
+    "consumed_at": "2026-12-15T12:05:00+08:00",
+    "use_mode": "SINGLE_USE"
+  },
+  "route_history": [],
+  "state_events": [],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "fixture"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "fixture claim",
+      "claim_scope": "FLOW",
+      "result_status": "PARTIAL",
+      "evidence_level": "SIMULATION"
+    }
+  ],
+  "reconciliation": {
+    "planned": [],
+    "done": [],
+    "missing": [],
+    "residual_risk": "fixture only"
+  }
+}

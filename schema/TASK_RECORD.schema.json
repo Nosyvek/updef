@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://updef.local/schema/task_record.v2.2.schema.json",
+  "title": "UPDEF Task Record v2.2 (aligned with UPDEF V0.4)",
+  "description": "Task record contract for UPDEF V0.4. current_state uses the 15-state lifecycle from WORKFLOW.md V0.4; result_status / evidence_level / authorization_* enums follow V0.4. Records are validated before being reported as COMPLETED or VERIFIED. NOTE: record-level evidence_level must equal the minimum evidence_level across claims (DESKTOP_CHECK < SIMULATION < REAL_RUN); this aggregate rule is checked by the auditor, not by this schema.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "task_id",
+    "run_id",
+    "executor",
+    "route",
+    "current_state",
+    "result_status",
+    "evidence_level",
+    "authorization_required",
+    "authorization_status",
+    "authorization_consumed",
+    "created_at",
+    "updated_at",
+    "acceptance_criteria",
+    "claims",
+    "route_history",
+    "state_events"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "executor": { "$ref": "#/$defs/actor" },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "parent_run_id": { "type": ["string", "null"] },
+    "title": { "type": "string" },
+    "migrated_from": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "route": {
+      "type": "string",
+      "enum": ["DIRECT", "DISCOVERY", "RESEARCH", "CHANGE", "RECOVERY"]
+    },
+    "current_state": {
+      "type": "string",
+      "enum": [
+        "RECEIVED", "UNDERSTANDING", "TRIAGED", "DIRECT_EXECUTION", "CLARIFYING",
+        "RESEARCHING", "PLANNING", "AWAITING_AUTH", "EXECUTING", "VERIFYING",
+        "COMPLETED", "REPLANNING", "ROLLBACK", "BLOCKED", "CANCELLED"
+      ]
+    },
+    "result_status": {
+      "type": "string",
+      "enum": ["VERIFIED", "PARTIAL", "FAILED", "NOT_TESTED", "NOT_APPLICABLE"]
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["REAL_RUN", "SIMULATION", "DESKTOP_CHECK"]
+    },
+    "not_applicable_reason": { "type": "string", "minLength": 1 },
+    "authorization_required": {
+      "type": "string",
+      "enum": ["NOT_REQUIRED", "REQUIRED"]
+    },
+    "authorization_status": {
+      "type": "string",
+      "enum": ["NOT_APPLICABLE", "NOT_REQUESTED", "REQUESTED", "APPROVED", "DENIED", "EXPIRED", "REVOKED"]
+    },
+    "authorization_consumed": {
+      "type": "string",
+      "enum": ["YES", "NO"]
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "request_id": { "type": "string", "minLength": 1 },
+        "use_mode": { "type": "string", "enum": ["SINGLE_USE", "SESSION_SCOPED", "STANDING"] },
+        "basis": { "type": "string", "minLength": 1 },
+        "risk_basis": { "type": "string" },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "object", "scope", "session", "environment"],
+          "properties": {
+            "action": { "type": "string", "minLength": 1 },
+            "object": { "type": "string", "minLength": 1 },
+            "scope": { "type": "string", "minLength": 1 },
+            "session": { "type": "string", "minLength": 1 },
+            "environment": { "type": "string", "minLength": 1 }
+          }
+        },
+        "requested_at": { "type": ["string", "null"], "format": "date-time" },
+        "decided_at": { "type": ["string", "null"], "format": "date-time" },
+        "decided_by": { "type": ["string", "null"] },
+        "expires_at": { "type": ["string", "null"], "format": "date-time" },
+        "consumed_at": { "type": ["string", "null"], "format": "date-time" },
+        "reassessed_at": { "type": ["string", "null"], "format": "date-time" },
+        "supersedes": { "type": ["string", "null"] },
+        "superseded_by": { "type": ["string", "null"] }
+      }
+    },
+    "route_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "at", "trigger", "reason", "actor", "auth_ref"],
+        "properties": {
+          "from": { "type": "string", "enum": ["DIRECT", "DISCOVERY", "RESEARCH", "CHANGE", "RECOVERY"] },
+          "to": { "type": "string", "enum": ["DIRECT", "DISCOVERY", "RESEARCH", "CHANGE", "RECOVERY"] },
+          "at": { "type": "string", "format": "date-time" },
+          "trigger": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "actor": { "type": "string", "minLength": 1 },
+          "auth_ref": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "state_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "at", "reason", "actor", "evidence_ref"],
+        "properties": {
+          "from": { "type": "string", "enum": ["RECEIVED", "UNDERSTANDING", "TRIAGED", "DIRECT_EXECUTION", "CLARIFYING", "RESEARCHING", "PLANNING", "AWAITING_AUTH", "EXECUTING", "VERIFYING", "COMPLETED", "REPLANNING", "ROLLBACK", "BLOCKED", "CANCELLED"] },
+          "to": { "type": "string", "enum": ["RECEIVED", "UNDERSTANDING", "TRIAGED", "DIRECT_EXECUTION", "CLARIFYING", "RESEARCHING", "PLANNING", "AWAITING_AUTH", "EXECUTING", "VERIFYING", "COMPLETED", "REPLANNING", "ROLLBACK", "BLOCKED", "CANCELLED"] },
+          "at": { "type": "string", "format": "date-time" },
+          "reason": { "type": "string", "minLength": 1 },
+          "actor": { "type": "string", "minLength": 1 },
+          "evidence_ref": { "$ref": "#/$defs/evidence_ref" }
+        }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "statement"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "statement": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean", "default": true }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["planned", "done", "missing", "residual_risk"],
+      "properties": {
+        "planned": { "type": "array", "items": { "type": "string" } },
+        "done": { "type": "array", "items": { "type": "string" } },
+        "missing": { "type": "array", "items": { "type": "string" } },
+        "residual_risk": { "type": "string", "minLength": 1 }
+      }
+    },
+    "blocked": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["reason", "since", "unblock_condition"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "since": { "type": "string", "format": "date-time" },
+        "unblock_condition": { "type": "string", "minLength": 1 },
+        "owner": { "type": "string" }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["at", "reason", "scope", "reverted_paths"],
+      "properties": {
+        "at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "reverted_paths": { "type": "array", "items": { "type": "string" } },
+        "reverified_by": { "type": ["string", "null"] }
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["reason", "by"],
+      "properties": {
+        "reason": { "type": "string", "minLength": 1 },
+        "by": { "type": "string", "minLength": 1 },
+        "at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["path", "winner", "loser", "resolution"],
+        "properties": {
+          "path": { "type": "string" },
+          "winner": { "type": "string" },
+          "loser": { "type": "string" },
+          "resolution": { "type": "string" }
+        }
+      }
+    },
+    "interruptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["at", "reason", "resume_state"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "reason": { "type": "string" },
+          "resume_state": { "type": "string", "enum": ["IN_PROGRESS", "BLOCKED", "STOPPED"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evidence_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "note": { "type": "string" }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "session"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "session": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "independent", "session"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "independent": { "type": "boolean" },
+        "session": { "type": "string", "minLength": 1 }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "statement", "claim_scope", "result_status", "evidence_level"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "statement": { "type": "string", "minLength": 1 },
+        "claim_scope": {
+          "type": "string",
+          "enum": ["FLOW", "RECORD_CONTRACT", "STATIC_DOC", "STATIC_CONFIG", "REAL_BEHAVIOR"]
+        },
+        "result_status": {
+          "type": "string",
+          "enum": ["VERIFIED", "PARTIAL", "FAILED", "NOT_TESTED", "NOT_APPLICABLE"]
+        },
+        "evidence_level": {
+          "type": "string",
+          "enum": ["REAL_RUN", "SIMULATION", "DESKTOP_CHECK"]
+        },
+        "evidence_ref": { "$ref": "#/$defs/evidence_ref" },
+        "verifier": { "$ref": "#/$defs/verifier" },
+        "verification_time": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "claim_scope": { "const": "REAL_BEHAVIOR" } }, "required": ["claim_scope"] },
+          "then": { "properties": { "evidence_level": { "const": "REAL_RUN" } } }
+        },
+        {
+          "if": { "properties": { "claim_scope": { "enum": ["FLOW", "RECORD_CONTRACT"] } }, "required": ["claim_scope"] },
+          "then": { "properties": { "evidence_level": { "enum": ["SIMULATION", "REAL_RUN"] } } }
+        },
+        {
+          "if": { "properties": { "claim_scope": { "enum": ["STATIC_DOC", "STATIC_CONFIG"] } }, "required": ["claim_scope"] },
+          "then": { "properties": { "evidence_level": { "enum": ["DESKTOP_CHECK", "REAL_RUN"] } } }
+        },
+        {
+          "if": { "properties": { "result_status": { "const": "VERIFIED" } }, "required": ["result_status"] },
+          "then": {
+            "required": ["evidence_ref", "verifier", "verification_time"],
+            "properties": { "verifier": { "properties": { "independent": { "const": true } } } }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "current_state": { "const": "COMPLETED" } }, "required": ["current_state"] },
+      "then": { "properties": { "result_status": { "enum": ["VERIFIED", "NOT_APPLICABLE"] } } }
+    },
+    {
+      "if": { "properties": { "result_status": { "const": "NOT_APPLICABLE" } }, "required": ["result_status"] },
+      "then": {
+        "required": ["not_applicable_reason"],
+        "properties": { "current_state": { "enum": ["COMPLETED", "CANCELLED"] } }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "current_state": { "const": "COMPLETED" },
+          "result_status": { "const": "VERIFIED" }
+        },
+        "required": ["current_state", "result_status"]
+      },
+      "then": {
+        "properties": {
+          "claims": {
+            "minItems": 1,
+            "items": { "properties": { "result_status": { "const": "VERIFIED" } } }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "result_status": { "const": "PARTIAL" } }, "required": ["result_status"] },
+      "then": { "required": ["reconciliation"] }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "BLOCKED" } }, "required": ["current_state"] },
+      "then": {
+        "required": ["blocked"],
+        "properties": { "result_status": { "enum": ["NOT_TESTED", "PARTIAL", "FAILED"] } }
+      }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "ROLLBACK" } }, "required": ["current_state"] },
+      "then": {
+        "required": ["rollback"],
+        "properties": { "result_status": { "enum": ["NOT_TESTED", "PARTIAL", "FAILED"] } }
+      }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "CANCELLED" } }, "required": ["current_state"] },
+      "then": {
+        "required": ["cancel"],
+        "properties": { "result_status": { "enum": ["NOT_TESTED", "PARTIAL", "FAILED", "NOT_APPLICABLE"] } }
+      }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "AWAITING_AUTH" } }, "required": ["current_state"] },
+      "then": { "properties": { "result_status": { "const": "NOT_TESTED" } } }
+    },
+    {
+      "if": {
+        "properties": {
+          "current_state": { "enum": ["RECEIVED", "UNDERSTANDING", "TRIAGED", "DIRECT_EXECUTION", "CLARIFYING", "RESEARCHING", "PLANNING", "EXECUTING"] }
+        },
+        "required": ["current_state"]
+      },
+      "then": { "properties": { "result_status": { "enum": ["NOT_TESTED", "PARTIAL"] } } }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "VERIFYING" } }, "required": ["current_state"] },
+      "then": { "properties": { "result_status": { "enum": ["VERIFIED", "PARTIAL", "FAILED", "NOT_TESTED"] } } }
+    },
+    {
+      "if": { "properties": { "current_state": { "const": "REPLANNING" } }, "required": ["current_state"] },
+      "then": { "properties": { "result_status": { "enum": ["PARTIAL", "FAILED", "NOT_TESTED"] } } }
+    },
+    {
+      "if": { "properties": { "authorization_required": { "const": "NOT_REQUIRED" } }, "required": ["authorization_required"] },
+      "then": {
+        "properties": {
+          "authorization_status": { "const": "NOT_APPLICABLE" },
+          "authorization_consumed": { "const": "NO" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "authorization_required": { "const": "REQUIRED" } }, "required": ["authorization_required"] },
+      "then": {
+        "properties": { "authorization_status": { "not": { "const": "NOT_APPLICABLE" } } },
+        "required": ["authorization"]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authorization_required": { "const": "REQUIRED" },
+          "authorization_status": { "enum": ["REQUESTED", "DENIED", "EXPIRED", "REVOKED"] }
+        },
+        "required": ["authorization_required", "authorization_status"]
+      },
+      "then": {
+        "properties": {
+          "authorization": {
+            "required": ["request_id", "basis", "scope"],
+            "properties": {
+              "scope": {
+                "required": ["action", "object", "scope", "session", "environment"]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authorization_required": { "const": "REQUIRED" },
+          "authorization_status": { "const": "NOT_REQUESTED" }
+        },
+        "required": ["authorization_required", "authorization_status"]
+      },
+      "then": {
+        "properties": {
+          "authorization": { "required": ["basis"] }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "authorization_status": { "const": "APPROVED" } },
+        "required": ["authorization_status"]
+      },
+      "then": {
+        "properties": {
+          "authorization": {
+            "required": ["request_id", "use_mode", "basis", "scope"],
+            "properties": {
+              "scope": {
+                "required": ["action", "object", "scope", "session", "environment"]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

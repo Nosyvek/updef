@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "description": "Per-file metadata for updef/tests_cross/ explicit cross-record groups. Files are only evaluated inside a case group from cases.json. cases.json is the SINGLE expectation authority (fail flags + exact error strings); this manifest carries no expectation fields (expected_rc / must_errors / allowed_errors are intentionally absent and rejected by selftest 4 if re-added).",
+  "cases_file": "cases.json",
+  "expectation_authority": "cases.json",
+  "fixtures": {
+    "attempt1_consumed_yes.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "attempt2_consumed_no.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "attempt2_consumed_yes.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true,
+      "note": "verdict depends on the case group; exact expectation is declared per case in cases.json"
+    },
+    "default_mode_attempt1.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "default_mode_attempt2.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "mixed_attempt_type.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "new_request_attempt2.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "same_attempt_a.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "same_attempt_b.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "session_scoped_attempt1.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "session_scoped_attempt2.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    },
+    "single_unconsumed.json": {
+      "category": "cross-record",
+      "forbidden_errors": [
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": true
+    }
+  }
+}

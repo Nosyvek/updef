@@ -1,0 +1,79 @@
+{
+  "task_id": "CHK-T",
+  "run_id": "R-001",
+  "attempt": 1,
+  "parent_run_id": null,
+  "title": "checker fixture",
+  "created_at": "2026-12-15T12:00:00+08:00",
+  "updated_at": "2026-12-15T12:00:00+08:00",
+  "route": "CHANGE",
+  "current_state": "VERIFYING",
+  "result_status": "PARTIAL",
+  "evidence_level": "SIMULATION",
+  "authorization_required": "NOT_REQUIRED",
+  "authorization_status": "NOT_APPLICABLE",
+  "route_history": [],
+  "state_events": [
+    {
+      "from": "EXECUTING",
+      "to": "VERIFYING",
+      "at": "2026-12-15T12:20:00+08:00",
+      "reason": "x",
+      "actor": "a",
+      "evidence_ref": {
+        "path": "fixture://invalid_time_order.json/state-event",
+        "sha256": "ceaae13eaa05201b815d9f5bff9aecca33bad7b2f946cc7fb1015dbac9d9903c",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "VERIFYING",
+      "to": "REPLANNING",
+      "at": "2026-12-15T12:10:00+08:00",
+      "reason": "x",
+      "actor": "a",
+      "evidence_ref": {
+        "path": "fixture://invalid_time_order.json/state-event",
+        "sha256": "f7096b488878b77941afa4a1cc4b72592aaa07afd2519dfb94018a37e760a796",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "REPLANNING",
+      "to": "TRIAGED",
+      "at": "2026-12-15T12:30:00+08:00",
+      "reason": "x",
+      "actor": "a",
+      "evidence_ref": {
+        "path": "fixture://invalid_time_order.json/state-event",
+        "sha256": "55f9668d7a79b3b93c005c66c5368d0809b6fda854e8b7654f86d35826b712be",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    }
+  ],
+  "acceptance_criteria": [],
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "fixture",
+      "claim_scope": "FLOW",
+      "result_status": "PARTIAL",
+      "evidence_level": "SIMULATION"
+    }
+  ],
+  "reconciliation": {
+    "planned": [
+      "a"
+    ],
+    "done": [],
+    "missing": [
+      "a"
+    ],
+    "residual_risk": "x"
+  },
+  "executor": {
+    "id": "fixture-checker",
+    "session": "fixture-checker-session"
+  },
+  "authorization_consumed": "NO"
+}

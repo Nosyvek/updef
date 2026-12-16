@@ -1,0 +1,134 @@
+[
+  {
+    "id": "replay_attempt1_yes__attempt2_no",
+    "files": [
+      "attempt1_consumed_yes.json",
+      "attempt2_consumed_no.json"
+    ],
+    "expect": {
+      "attempt1_consumed_yes.json": {
+        "fail": false
+      },
+      "attempt2_consumed_no.json": {
+        "fail": true,
+        "reasons": [
+          "authorization: SINGLE_USE request_id replayed across attempts (first=attempt1_consumed_yes.json)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "replay_attempt1_yes__attempt2_yes",
+    "files": [
+      "attempt1_consumed_yes.json",
+      "attempt2_consumed_yes.json"
+    ],
+    "expect": {
+      "attempt1_consumed_yes.json": {
+        "fail": false
+      },
+      "attempt2_consumed_yes.json": {
+        "fail": true,
+        "reasons": [
+          "authorization: SINGLE_USE request_id replayed across attempts (first=attempt1_consumed_yes.json)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "replay_same_attempt_both_yes",
+    "files": [
+      "same_attempt_a.json",
+      "same_attempt_b.json"
+    ],
+    "expect": {
+      "same_attempt_a.json": {
+        "fail": false
+      },
+      "same_attempt_b.json": {
+        "fail": true,
+        "reasons": [
+          "authorization: SINGLE_USE request_id consumed more than once in attempt 1 (first=same_attempt_a.json)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "replay_default_usemode_omitted",
+    "files": [
+      "default_mode_attempt1.json",
+      "default_mode_attempt2.json"
+    ],
+    "expect": {
+      "default_mode_attempt1.json": {
+        "fail": false
+      },
+      "default_mode_attempt2.json": {
+        "fail": true,
+        "reasons": [
+          "authorization: SINGLE_USE request_id replayed across attempts (first=default_mode_attempt1.json)"
+        ]
+      }
+    }
+  },
+  {
+    "id": "replay_mixed_attempt_type",
+    "files": [
+      "mixed_attempt_type.json",
+      "attempt2_consumed_yes.json"
+    ],
+    "expect": {
+      "mixed_attempt_type.json": {
+        "fail": true,
+        "reasons": [
+          "schema: attempt: '1' is not of type 'integer'",
+          "authorization: attempt must be a positive integer for SINGLE_USE replay check (got '1')"
+        ]
+      },
+      "attempt2_consumed_yes.json": {
+        "fail": false
+      }
+    }
+  },
+  {
+    "id": "valid_new_request_after_consumed",
+    "files": [
+      "attempt1_consumed_yes.json",
+      "new_request_attempt2.json"
+    ],
+    "expect": {
+      "attempt1_consumed_yes.json": {
+        "fail": false
+      },
+      "new_request_attempt2.json": {
+        "fail": false
+      }
+    }
+  },
+  {
+    "id": "valid_session_scoped_reuse",
+    "files": [
+      "session_scoped_attempt1.json",
+      "session_scoped_attempt2.json"
+    ],
+    "expect": {
+      "session_scoped_attempt1.json": {
+        "fail": false
+      },
+      "session_scoped_attempt2.json": {
+        "fail": false
+      }
+    }
+  },
+  {
+    "id": "valid_unconsumed_requested",
+    "files": [
+      "single_unconsumed.json"
+    ],
+    "expect": {
+      "single_unconsumed.json": {
+        "fail": false
+      }
+    }
+  }
+]

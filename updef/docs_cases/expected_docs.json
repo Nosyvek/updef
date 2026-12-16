@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "description": "Expected docs-gate counts keyed by docs directory name. When cmd_docs runs on a directory whose name is listed here, markdown file count and local link count (inline links + link reference definitions, each definition counted once) must match exactly; other directory names only print informational counts. Selftest 3 runs on temporary copies named 'docs', so mutations there are not count-gated.",
+  "by_dir_name": {
+    "release_v0.4": {
+      "markdown_files": 12,
+      "local_links": 44
+    }
+  }
+}

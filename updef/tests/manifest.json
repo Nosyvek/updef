@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "description": "Per-fixture contract metadata for updef/tests/ (single-record fixtures only; cross_group_allowed is always false here). Selftest 4 enforces every field: category branch, expected_rc bound to the observed outcome (invalid=1, valid=0, malformed=2 setup failure), must_errors as the exact error set, allowed_errors as the only whitelist, forbidden_errors, fixture-set equality, and isolated per-file execution. Unknown keys are rejected.",
+  "fixtures": {
+    "invalid_chain_break.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "state_events[1]: illegal transition TRIAGED -> EXECUTING",
+        "state_events[1]: chain break, prev.to=VERIFYING but from=TRIAGED"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_consumed_after_expiry.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: consumed_at is later than expires_at"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_consumed_flag.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: consumed_at set but authorization_consumed != YES"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_consumed_yes_without_auth.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "schema: authorization_consumed: 'NO' was expected",
+        "authorization: authorization_consumed=YES but authorization block missing",
+        "authorization: consumed YES requires consumed_at"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_datetime_format.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "created_at: invalid date-time '2026-99-99T99:99:99+08:00'"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_duplicate_claim_ids.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "claims: duplicate claim id(s): ['CL-01', 'CL-01']"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_empty_claims_verified.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "aggregate: claims -> NOT_TESTED, record has VERIFIED"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_executed_without_approval.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: state EXECUTING with REQUIRED but status=REQUESTED (executed without valid approval)"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_expired_no_evidence.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: EXPIRED but no expires_at/reassessed_at evidence"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_not_applicable_claim_verified.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "aggregate: claims -> NOT_APPLICABLE, record has VERIFIED"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_reassessed_still_approved.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: reassessed_at set but status is still APPROVED (risk change must set REQUESTED)"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_route_history.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "route_history[0]: no-op route change CHANGE -> CHANGE"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_session_consumed_no_time.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: consumed YES requires consumed_at"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_supersedes_self.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "authorization: supersedes equals request_id (self-reference)"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_time_order.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "state_events: last.to=TRIAGED != current_state=VERIFYING",
+        "state_events[1]: timestamp goes backwards (2026-12-15T12:10:00+08:00 < 2026-12-15T12:20:00+08:00)"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "invalid_transition.json": {
+      "category": "invalid",
+      "expected_rc": 1,
+      "must_errors": [
+        "state_events[0]: illegal transition RECEIVED -> COMPLETED"
+      ],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "valid_not_applicable_cancelled.json": {
+      "category": "valid",
+      "expected_rc": 0,
+      "must_errors": [],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    },
+    "valid_rollback.json": {
+      "category": "valid",
+      "expected_rc": 0,
+      "must_errors": [],
+      "allowed_errors": [],
+      "forbidden_errors": [
+        "SINGLE_USE",
+        "internal:",
+        "Traceback"
+      ],
+      "cross_group_allowed": false
+    }
+  }
+}

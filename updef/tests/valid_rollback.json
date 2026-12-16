@@ -1,0 +1,54 @@
+{
+  "task_id": "CHK-T",
+  "run_id": "R-001",
+  "attempt": 1,
+  "parent_run_id": null,
+  "title": "checker fixture",
+  "created_at": "2026-12-15T12:00:00+08:00",
+  "updated_at": "2026-12-15T12:00:00+08:00",
+  "route": "CHANGE",
+  "current_state": "ROLLBACK",
+  "result_status": "NOT_TESTED",
+  "evidence_level": "SIMULATION",
+  "authorization_required": "NOT_REQUIRED",
+  "authorization_status": "NOT_APPLICABLE",
+  "route_history": [],
+  "state_events": [
+    {
+      "from": "VERIFYING",
+      "to": "ROLLBACK",
+      "at": "2026-12-15T12:00:00+08:00",
+      "reason": "fixture rollback",
+      "actor": "a",
+      "evidence_ref": {
+        "path": "fixture://valid_rollback.json/state-event",
+        "sha256": "77c5817c280a2c4c8da400cfdebae22226239263f6ecd2770883671ce25ecb1a",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    }
+  ],
+  "acceptance_criteria": [],
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "fixture claim",
+      "claim_scope": "FLOW",
+      "result_status": "NOT_TESTED",
+      "evidence_level": "SIMULATION"
+    }
+  ],
+  "rollback": {
+    "at": "2026-12-15T12:00:00+08:00",
+    "reason": "fixture",
+    "scope": "fixture",
+    "reverted_paths": [
+      "f1"
+    ],
+    "reverified_by": null
+  },
+  "executor": {
+    "id": "fixture-checker",
+    "session": "fixture-checker-session"
+  },
+  "authorization_consumed": "NO"
+}

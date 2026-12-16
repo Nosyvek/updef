@@ -1,0 +1,40 @@
+{
+  "task_id": "CHK-T",
+  "run_id": "R-001",
+  "attempt": 1,
+  "parent_run_id": null,
+  "title": "checker fixture",
+  "created_at": "2026-12-15T12:00:00+08:00",
+  "updated_at": "2026-12-15T12:00:00+08:00",
+  "route": "CHANGE",
+  "current_state": "EXECUTING",
+  "result_status": "NOT_TESTED",
+  "evidence_level": "DESKTOP_CHECK",
+  "authorization_required": "REQUIRED",
+  "authorization_status": "REQUESTED",
+  "route_history": [],
+  "state_events": [],
+  "acceptance_criteria": [],
+  "claims": [],
+  "authorization": {
+    "request_id": "AR-T",
+    "status": "REQUESTED",
+    "use_mode": "SINGLE_USE",
+    "basis": "fixture",
+    "scope": {
+      "action": "write",
+      "object": "o",
+      "scope": "s",
+      "session": "sess",
+      "environment": "env"
+    },
+    "expires_at": "2026-12-15T13:00:00+08:00",
+    "consumed_at": null,
+    "reassessed_at": null
+  },
+  "executor": {
+    "id": "fixture-checker",
+    "session": "fixture-checker-session"
+  },
+  "authorization_consumed": "NO"
+}

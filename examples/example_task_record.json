@@ -1,0 +1,188 @@
+{
+  "task_id": "T-2026-1215-01",
+  "run_id": "R-001",
+  "attempt": 1,
+  "parent_run_id": null,
+  "title": "把 UPDEF V0.4 文档集合并进项目并回归验收",
+  "created_at": "2026-12-15T12:00:00+08:00",
+  "updated_at": "2026-12-15T12:40:00+08:00",
+  "route": "CHANGE",
+  "current_state": "COMPLETED",
+  "result_status": "VERIFIED",
+  "evidence_level": "DESKTOP_CHECK",
+  "authorization_required": "REQUIRED",
+  "authorization_status": "APPROVED",
+  "authorization_consumed": "YES",
+  "authorization": {
+    "request_id": "AR-2026-1215-01",
+    "use_mode": "SINGLE_USE",
+    "basis": "用户消息 2026-12-15 授权合并 V0.4 文档集（示例）",
+    "risk_basis": "仅文档替换，不改安全配置",
+    "scope": {
+      "action": "replace-docs",
+      "object": "updef-docs-v0.4",
+      "scope": "11-markdown-files",
+      "session": "main",
+      "environment": "repo"
+    },
+    "requested_at": "2026-12-15T12:02:00+08:00",
+    "decided_at": "2026-12-15T12:03:00+08:00",
+    "decided_by": "user",
+    "expires_at": "2026-12-15T13:00:00+08:00",
+    "consumed_at": "2026-12-15T12:05:00+08:00",
+    "reassessed_at": null,
+    "supersedes": null,
+    "superseded_by": null
+  },
+  "route_history": [
+    {
+      "from": "DISCOVERY",
+      "to": "CHANGE",
+      "at": "2026-12-15T12:01:00+08:00",
+      "trigger": "范围明确为 11 份文档替换",
+      "reason": "需要多文件变更与回归验收",
+      "actor": "agent",
+      "auth_ref": null
+    }
+  ],
+  "state_events": [
+    {
+      "from": "RECEIVED",
+      "to": "UNDERSTANDING",
+      "at": "2026-12-15T12:00:00+08:00",
+      "reason": "接收任务",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "65c0d7fe50938fb273cf9b56a144f1517717c7c8231f22c5da4ebd761a3e03fd",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "UNDERSTANDING",
+      "to": "TRIAGED",
+      "at": "2026-12-15T12:01:00+08:00",
+      "reason": "目标与范围明确",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "b0ca6fcfb1abed21e548854fffe2eb39c8d19a07a7596e9c08b6d93ad3586436",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "TRIAGED",
+      "to": "PLANNING",
+      "at": "2026-12-15T12:01:00+08:00",
+      "reason": "多文件替换需计划",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "65f67d01460e2877fea2f819a3ec33a097df88a5956278198ea533ceda630e60",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "PLANNING",
+      "to": "AWAITING_AUTH",
+      "at": "2026-12-15T12:02:00+08:00",
+      "reason": "提交授权请求",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "9e9c7dc7dafabb0f0ea01c048625e74b1692c7c54921eb9d4c4e412419659911",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "AWAITING_AUTH",
+      "to": "EXECUTING",
+      "at": "2026-12-15T12:05:00+08:00",
+      "reason": "授权批准并开始执行",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "809b682ae6d1c0a35d3499a1ec3627dd6530a4e4d24e76905534bac5bda898ad",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "EXECUTING",
+      "to": "VERIFYING",
+      "at": "2026-12-15T12:20:00+08:00",
+      "reason": "11 份替换完成，进入核验",
+      "actor": "agent",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "ff4dd7e8b2b67097d625dbcef911e27f3da1f75cc4fbc8f28fdd21479dd9f27d",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    },
+    {
+      "from": "VERIFYING",
+      "to": "COMPLETED",
+      "at": "2026-12-15T12:40:00+08:00",
+      "reason": "独立验收通过",
+      "actor": "verifier-review",
+      "evidence_ref": {
+        "path": "fixture://example_task_record.json/state-event",
+        "sha256": "eb8b12d94e4305e7b8047717ceca4b9e4623295bf77088fe4f7286f5125ef2b9",
+        "note": "fictional fixture migration evidence; not runtime proof"
+      }
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "statement": "11 份文件 sha256 与 MANIFEST 一致",
+      "required": true
+    },
+    {
+      "id": "AC-2",
+      "statement": "R01–R16 回归 0 违规、44/44 链接有效",
+      "required": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL-01",
+      "statement": "11 份替换后文件 sha256 与 MANIFEST.md 一致",
+      "claim_scope": "STATIC_DOC",
+      "result_status": "VERIFIED",
+      "evidence_level": "DESKTOP_CHECK",
+      "evidence_ref": {
+        "path": "handoff/release_v0.4/MANIFEST.md",
+        "sha256": "0fab834e4f214a5bcf53bab54d8236cf8367aee376bd8ee53028907909b6d413"
+      },
+      "verifier": {
+        "id": "verifier-review",
+        "independent": true,
+        "session": "review-1"
+      },
+      "verification_time": "2026-12-15T12:38:00+08:00",
+      "notes": "示例记录"
+    },
+    {
+      "id": "CL-02",
+      "statement": "回归审计 R01–R16 无违规、链接 44/44 存在且为文件",
+      "claim_scope": "STATIC_DOC",
+      "result_status": "VERIFIED",
+      "evidence_level": "DESKTOP_CHECK",
+      "evidence_ref": {
+        "path": "handoff/updef/CONFORMANCE_REPORT.md",
+        "sha256": "a0d8323ab36db1819ba45d6c56ebbf0a4244cb74282b3bd85d9f81a125a5c83d"
+      },
+      "verifier": {
+        "id": "verifier-review",
+        "independent": true,
+        "session": "review-1"
+      },
+      "verification_time": "2026-12-15T12:39:00+08:00",
+      "notes": "示例记录"
+    }
+  ],
+  "executor": {
+    "id": "example-executor",
+    "session": "example-executor-session"
+  }
+}
